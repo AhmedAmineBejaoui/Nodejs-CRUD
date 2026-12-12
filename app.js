@@ -90,8 +90,18 @@ app.post("/user/add.html", (req, res) => {
 app.post("/search", (req, res) => {
   console.log("*******************************");
 
-  const searchText = req.body.searchText.trim();
-  User.find({ $or: [{ firstName: searchText }, { lastName: searchText }] })
+  const searchText = req.body.searchText?.trim();
+
+  if (!searchText) {
+    return res.render("user/search", { arr: [], moment: moment });
+  }
+
+  const escapedSearchText = searchText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const searchPattern = new RegExp(escapedSearchText, "i");
+
+  User.find({
+    $or: [{ firstName: searchPattern }, { lastName: searchPattern }],
+  })
     .then((result) => {
       console.log(result);
       res.render("user/search", { arr: result, moment: moment }); // Render search results
