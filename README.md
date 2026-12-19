@@ -1,3 +1,30 @@
+<!-- portfolio-language-guide -->
+# Nodejs-CRUD
+
+**English** · [Deutsch](#deutsch) · [Français](#français)
+
+Explore the Nodejs-CRUD source code and existing documentation. · EJS
+
+<details>
+<summary>Deutsch</summary>
+
+## Deutsch
+
+Quellcode und vorhandene Dokumentation von Nodejs-CRUD entdecken. · EJS
+
+</details>
+
+<details>
+<summary>Français</summary>
+
+## Français
+
+Découvrir le code source et la documentation existante de Nodejs-CRUD. · EJS
+
+</details>
+
+---
+
 # Node.js CRUD
 
 A small Express and Mongoose application for managing customer records with EJS views.
