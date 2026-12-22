@@ -54,4 +54,4 @@ The application will exit with an explanatory error if `MONGODB_URI` is missing.
 
 ## Development notes
 
-The project currently enables LiveReload in `app.js` and has no functional automated test suite. Treat it as a learning project rather than a production-ready service.
+The project currently enables LiveReload in `app.js`. Run `npm test` (Node.js 18 or later) to check the customer form and search input validation without a MongoDB connection. The app accepts scalar form fields and rejects search strings over 256 characters. This does not replace authentication, authorization, or integration tests. Treat it as a learning project rather than a production-ready service.
