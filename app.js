@@ -8,6 +8,7 @@ const moment = require("moment"); // Moment.js for date formatting
 
 // Import the model
 const User = require("./models/customerSchema");
+const { customerInput, searchInput } = require("./customerInput");
 
 // Initialize app and set the port
 const app = express();
@@ -77,7 +78,9 @@ app.get("/view/:id", (req, res) => {
 
 // Add a new user
 app.post("/user/add.html", (req, res) => {
-  User.create(req.body) // Save the user to the database
+  const fields = customerInput(req.body);
+  if (!fields) return res.status(400).send("Invalid customer data");
+  User.create(fields) // Save only allowed customer fields
     .then(() => {
       res.redirect("/"); // Redirect to the homepage
     })
@@ -90,7 +93,10 @@ app.post("/user/add.html", (req, res) => {
 app.post("/search", (req, res) => {
   console.log("*******************************");
 
-  const searchText = req.body.searchText?.trim();
+  const searchText = searchInput(req.body?.searchText);
+  if (searchText === null) {
+    return res.status(400).send("Invalid search text");
+  }
 
   if (!searchText) {
     return res.render("user/search", { arr: [], moment: moment });
@@ -116,7 +122,9 @@ app.post("/search", (req, res) => {
 // Update user information by ID
 app.put("/edit/:id", (req, res) => {
   console.log("**********************************************");
-  User.findByIdAndUpdate(req.params.id.trim(), req.body) // Update user data
+  const fields = customerInput(req.body);
+  if (!fields) return res.status(400).send("Invalid customer data");
+  User.findByIdAndUpdate(req.params.id.trim(), { $set: fields }, { runValidators: true })
     .then(() => {
       res.redirect("/"); // Redirect to the homepage
     })
